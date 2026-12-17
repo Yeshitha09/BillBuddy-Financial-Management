@@ -553,5 +553,4 @@ Code0 was opened on this project after GitHub Copilot CLI 1.0.128 was installed 
 
 ## Author
 
-Yeshitha P  
-Software Developer Intern assessment — Frigga Cloud Labs
+Yeshitha P
