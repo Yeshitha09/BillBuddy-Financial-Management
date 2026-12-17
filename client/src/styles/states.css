@@ -1,0 +1,112 @@
+/* Payment history, empty states, and loading skeletons. */
+.history-panel {
+  min-height: 280px;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.85rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.history-amount {
+  color: var(--ok);
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  min-height: 220px;
+  padding: 1.5rem 1rem;
+}
+
+.empty-state.is-compact {
+  min-height: 180px;
+  padding: 1.1rem 0.75rem;
+}
+
+.empty-state-icon {
+  display: flex;
+  gap: 0.35rem;
+  align-items: flex-end;
+  height: 42px;
+  margin-bottom: 0.35rem;
+}
+
+.empty-state-icon span {
+  width: 12px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, var(--brand-soft), var(--brand));
+  opacity: 0.75;
+}
+
+.empty-state-icon span:nth-child(1) {
+  height: 18px;
+}
+
+.empty-state-icon span:nth-child(2) {
+  height: 30px;
+}
+
+.empty-state-icon span:nth-child(3) {
+  height: 24px;
+}
+
+.empty-state-title {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+}
+
+.loading-block {
+  padding: 0.5rem 0.15rem 0.75rem;
+}
+
+.loading-block-label {
+  margin: 0 0 0.65rem;
+}
+
+.skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.skeleton-row {
+  height: 0.85rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--bg-2), var(--line), var(--bg-2));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease infinite;
+}
+
+.skeleton-value {
+  width: 55%;
+  height: 1.35rem;
+  margin: 0.45rem 0 0.2rem;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}

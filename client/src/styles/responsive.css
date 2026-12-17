@@ -1,0 +1,90 @@
+/* Shared breakpoints for dashboard, analytics, and calendar. */
+
+@media (max-width: 1100px) {
+  .stat-row-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dashboard-grid,
+  .analytics-grid,
+  .calendar-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .analytics-kpi-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .stat-row,
+  .stat-row-5,
+  .dashboard-grid,
+  .analytics-grid,
+  .calendar-layout,
+  .layout,
+  .field-row,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-panel-wide {
+    grid-column: auto;
+  }
+
+  .analytics-head,
+  .calendar-head {
+    flex-direction: column;
+  }
+
+  .analytics-filters,
+  .analytics-custom-range {
+    justify-content: flex-start;
+  }
+
+  .analytics-range-error {
+    text-align: left;
+  }
+
+  .topbar,
+  .bill-row,
+  .feed-item,
+  .calendar-bill-card {
+    flex-direction: column;
+  }
+
+  .bill-side,
+  .feed-side {
+    width: 100%;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .bill-actions {
+    justify-content: flex-start;
+  }
+
+  .calendar-cell.is-day {
+    min-height: 64px;
+    padding: 0.4rem 0.35rem;
+  }
+
+  .calendar-count {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .stat-row-5,
+  .analytics-kpi-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .topbar-profile-text {
+    display: none;
+  }
+
+  .search-field {
+    min-width: 0;
+  }
+}

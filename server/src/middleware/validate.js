@@ -1,0 +1,13 @@
+/**
+ * Runs a Zod schema against req.body (or another source) before the controller.
+ */
+export function validateBody(schema) {
+  return (req, res, next) => {
+    const result = schema.safeParse(req.body);
+    if (!result.success) {
+      return next(result.error);
+    }
+    req.body = result.data;
+    next();
+  };
+}

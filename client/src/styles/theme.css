@@ -1,0 +1,97 @@
+/* Late theme surfaces. Kept last so these colours win. */
+.analytics-section,
+.panel,
+.stat,
+.reminder-panel {
+  background: var(--panel);
+}
+
+.analytics-section {
+  border-color: var(--line);
+}
+
+.analytics-kpi,
+.filter-chip,
+.modal-dialog,
+.modal-details,
+.detail-note {
+  background: var(--panel-soft);
+  color: var(--ink);
+}
+
+.filter-chip {
+  background: var(--input-bg);
+}
+
+.filter-chip.is-active {
+  background: var(--brand);
+  color: #fff;
+}
+
+.bill-row.is-overdue,
+.reminder-item.is-overdue,
+.calendar-bill-card.is-overdue {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--line));
+}
+
+.bill-row.is-upcoming,
+.reminder-item.is-upcoming,
+.calendar-bill-card.is-pending,
+.feed-item.feed-upcoming {
+  background: var(--warn-soft);
+  border-color: color-mix(in srgb, var(--warn) 35%, var(--line));
+}
+
+.calendar-cell.is-selected {
+  background: var(--brand-soft);
+}
+
+.chip {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.chip-overdue {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.chip-pending {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.chip-paid {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.chip-recurring {
+  background: var(--brand-soft);
+  color: var(--brand-2);
+}
+
+.btn {
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.modal-dialog {
+  background: var(--panel);
+}
+
+@media (max-width: 900px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}

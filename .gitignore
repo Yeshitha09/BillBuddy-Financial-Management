@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment and secrets — real credentials stay on this computer
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+client/.env
+client/.env.*
+!client/.env.example
+*.local
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_rsa.pub
+*.secret
+credentials.json
+*-credentials.json
+service-account*.json
+serviceAccount*.json
+secrets/
+
+# Build outputs
+dist/
+build/
+client/dist/
+client/dist-ssr/
+server/dist/
+coverage/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Misc
+.cache/
+tmp/
+temp/
