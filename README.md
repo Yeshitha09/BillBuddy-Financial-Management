@@ -507,49 +507,49 @@ There is no hosted demonstration URL yet. Open the app locally at http://localho
 
 ## L. AI Development Experience – Code0
 
-BillBuddy was built and revised in Cursor. Code0 is the Frigga extension in VS Code (`frigga.code0`). It was not the tool that generated the application.
+These five reviews were done in Code0 (`frigga.code0` in VS Code) on this repository. The provider was Copilot, signed in as GitHub user `Yeshitha09`. Code0 was asked not to edit the application, and these turns did not change the source files. The notes below are from those Code0 replies, then checked against the files named in each activity.
 
-Code0 was opened on this project after GitHub Copilot CLI 1.0.128 was installed and signed in as GitHub user `Yeshitha09`. The chat provider was Copilot, the mode was asks-first, and the agent was Code-Zero. One review prompt was sent. A finished Code0 answer was not saved into this repository, and Code0 was not used for the other four activities below. Those four were done in Cursor and checked against the source files.
+An earlier architecture prompt failed because GitHub Copilot CLI was not installed. After Copilot CLI 1.0.128 was installed and signed in, the same question was asked again and Code0 answered it.
 
-### 1. Understanding the existing MERN architecture — Code0, incomplete saved answer
+### 1. Understanding the existing MERN architecture
 
-1. Development task: map the existing client, API, and MongoDB models without editing files.
-2. What I asked Code0: “Copilot CLI is installed and signed in now. Explain the existing BillBuddy MERN architecture. Name the React client, Express server, and MongoDB models, the main folders, how the client calls the API, and where bills are stored. Do not edit any files. Cite the real files you read.”
-3. How Code0 assisted: it accepted the prompt and reported that it was tracing the client, API, and data-model paths and would cite files. The visible turn was still reading the project. No completed write-up was stored in the repo, and no file was edited by that turn.
-4. What I independently reviewed: `client/src/main.jsx`, `client/src/api/client.js`, `server/src/index.js`, `server/src/models/User.js`, `server/src/models/Bill.js`, `server/src/models/Notification.js`, and the route files.
-5. Final outcome: section D of this README is from that source reading. It is not a pasted Code0 answer.
+1. Development task: explain the existing BillBuddy architecture without editing files.
+2. What I asked Code0: name the React client, Express server, and MongoDB models, the main folders, how the client calls the API, and where bills are stored, and cite the files it read.
+3. How Code0 assisted: it described `billbuddy-client` (Vite, React 18, Axios, Recharts), `billbuddy-server` (Express, routes, controllers, middleware, Mongoose), and the `User`, `Bill`, and `Notification` models. It said the client calls `/api` through `client/src/api/client.js`, with Vite proxying port 5173 to port 5000, and that bills are `Bill` documents with an `owner` and an embedded `paymentHistory`.
+4. What I independently reviewed: `client/package.json`, `client/src/api/client.js`, `client/vite.config.js`, `server/src/index.js`, and `server/src/models/Bill.js` match that description.
+5. Final outcome: the architecture in section D matches the Code0 answer and the source. No files were edited.
 
-### 2. Tracing bill creation from frontend to MongoDB — Cursor
+### 2. Tracing bill creation from frontend to MongoDB
 
-1. Development task: follow a saved bill from the form to MongoDB, and stop a failed reload from wiping the list.
-2. What I asked Cursor: fix the All Bills screen that showed a 500 banner and zero bills after Save, including for a new account, without deleting stored bills.
-3. How Cursor assisted: it traced `BillForm` to `createBill` in `client/src/api/billsApi.js`, then `POST /api/bills`, Zod `createBillSchema`, and `createBill` in `server/src/controllers/billController.js`. The reload after save was clearing React state when the refresh failed.
-4. What I independently reviewed: the form payload, the route order in `server/src/routes/bills.js`, and the browser after the change. Saved bills remained. A temporary signup used for that check was removed.
-5. Final outcome: a successful create is inserted into the list before the refresh. A failed refresh no longer replaces the list with an empty one.
+1. Development task: follow one new bill from the form into MongoDB.
+2. What I asked Code0: “trace a bills creation fro front end to Mongodb”.
+3. How Code0 assisted: it traced `BillForm.jsx` to `createBill` in `App.jsx`, `api.post('/bills')` in `billsApi.js`, the Vite proxy, `POST /api/bills`, `requireAuth`, Zod `createBillSchema`, `billController.createBill`, and `Bill.create()`. It said the controller sets `owner` to the signed-in user and returns `{ success: true, message: "Bill created", data }`.
+4. What I independently reviewed: `server/src/routes/bills.js` mounts `POST /` behind `requireAuth` and `validateBody(createBillSchema)`. `createBill` in `server/src/controllers/billController.js` returns status 201 with the message `Bill created`.
+5. Final outcome: the path Code0 described is the path in the source. No files were edited.
 
-### 3. Planning improvements to recurring bill calculations — Cursor
+### 3. Planning improvements to recurring bill calculations
 
-1. Development task: explain why Total Bills grew after marking a bill paid, and leave the calculation in place.
-2. What I asked Cursor: why the total increased when only a couple of bills had been typed in.
-3. How Cursor assisted: it read `server/src/utils/recurrence.js` and `createNextCycleFromPaid`. Month-end dates are clamped (31 January plus one month becomes 28 or 29 February, then returns to the anchor day). Paying a recurring bill inserts the next cycle unless that day or another pending cycle already exists.
-4. What I independently reviewed: the recurrence script checks, and the All Bills rows that showed later months of the same title.
-5. Final outcome: no change to the calculation. The behaviour is documented above. A possible improvement is a series view so generated cycles are not confused with bills typed by hand.
+1. Development task: explain why the total bill count grew after a bill was marked paid.
+2. What I asked Code0: “explain why total bills grew even after a bill was marked as paid”.
+3. How Code0 assisted: it said `markBillPaid` marks the current bill paid and `createNextCycleFromPaid()` inserts another pending `Bill` for the next due date. One-time bills do not add a cycle. It pointed at `server/src/controllers/billController.js`.
+4. What I independently reviewed: `markBillPaid` saves the paid bill and then calls `createNextCycleFromPaid`. That function returns without creating a document when `recurrence` is `none`. `markBillUnpaid` changes only the selected bill and does not remove the next cycle.
+5. Final outcome: the count grows because a recurring payment stores both the paid cycle and the next pending cycle. That behaviour was left as it is. A later improvement would be a series view, and marking unpaid would need a decision about the cycle that was already created.
 
-### 4. Reviewing authentication and security — Cursor
+### 4. Reviewing authentication and security
 
-1. Development task: review how login, cookies, and per-user data actually work.
-2. What I asked Cursor: review the auth path while cleaning the project, without printing secrets.
-3. How Cursor assisted: it read `requireAuth`, the cookie flags, bcrypt cost, Zod auth schemas, helmet, CORS, rate limits, and the `.gitignore` rules for `.env`.
-4. What I independently reviewed: `server/.env` is ignored by git (`git check-ignore` reports `.gitignore`). The health response used in this pass contains no credentials. Password hashes use `select: false`.
-5. Final outcome: the cookie stays httpOnly. On your computer it is SameSite lax. With `NODE_ENV=production` it is SameSite none and Secure, so the Vercel website can send it to the Render API. Bills and notifications are queried with the signed-in user id.
+1. Development task: review login, cookies, and per-user data.
+2. What I asked Code0: “review how login, cookies and per-user data actually work”.
+3. How Code0 assisted: it said passwords are bcrypt hashes, the JWT `sub` is the user id, the cookie `billbuddy_token` is httpOnly (12 hours, or 30 days with Remember me), development uses SameSite lax, and production uses SameSite none with Secure. It said `requireAuth` loads `req.user`, bills are filtered by `owner`, and notifications are filtered by `user`. It also said logout clears the cookie but does not revoke the JWT, and the first signup can claim bills that have no owner.
+4. What I independently reviewed: `cookieBase()` and `signToken()` in `server/src/controllers/authController.js`, `requireAuth`, and the `owner` checks in `billController.js` match that account. `server/.env` is still gitignored. Code0 did not print a secret.
+5. Final outcome: the review matches the code. No authentication change was made. Logout still does not keep a server-side list of revoked tokens.
 
-### 5. Identifying bugs and generating tests — Cursor
+### 5. Identifying bugs and generating tests
 
-1. Development task: keep the existing recurrence and analytics checks, and record only a run from this cleanup.
-2. What I asked Cursor: verify the project after the CSS and documentation cleanup, and not mark a test passed unless it ran.
-3. How Cursor assisted: it ran `npm test` and `npm run build`, and clicked Dashboard, Analytics, All Bills, and Calendar in the running app without changing bills.
-4. What I independently reviewed: the `OK` lines from both scripts, the Vite “built” result, and the four screens.
-5. Final outcome: both server scripts passed on 18 December 2026. The production build passed. No new test file was added. Frontend unit tests and a full button pass were not run in this cleanup. See section I.
+1. Development task: find real bugs and propose tests, without changing the app.
+2. What I asked Code0: “identify bugs and generate test cases”.
+3. How Code0 assisted: it reported five issues and a test table. The issues were: marking a recurring bill unpaid leaves the next cycle in place; editing an already-paid one-time bill to recurring does not create the next cycle; changing recurrence does not update sibling cycles; an invalid `customReminderAt` becomes `null`; failed-login throttling is an in-memory `Map`. Its test-writer helper said the current tests are `assert()` scripts, not Jest, and that no files were changed. A second helper said logout does not clear the app-lock flag, and `seriesId + dueDate` is indexed but not unique.
+4. What I independently reviewed: `markBillUnpaid` only updates that bill. `updateBill` calls `createNextCycleFromPaid` only when status changes to paid. `loginFailures` is a `Map` in `authController.js`. `billSchema.index({ seriesId: 1, dueDate: 1 })` has no `unique: true`. `confirmLogout` in `App.jsx` does not call `clearSessionUnlock()`. `customReminderAt` in `billValidators.js` turns an invalid date into `null`. The existing tests are still `server/src/scripts/testRecurrence.js` and `server/src/scripts/testAnalytics.js`.
+5. Final outcome: those findings match the source. Code0 did not add the new test file. The proposed login, cross-user, and recurring-cycle cases have not been executed as an automated suite. `npm test` still runs only the two existing scripts. See section I.
 
 ## Author
 
