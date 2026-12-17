@@ -552,3 +552,7 @@ An earlier architecture prompt failed because GitHub Copilot CLI was not install
 ## Author
 
 Yeshitha P
+
+## AI assistant
+
+Cursor
