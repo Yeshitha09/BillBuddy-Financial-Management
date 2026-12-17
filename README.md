@@ -422,8 +422,6 @@ With the app already running at http://127.0.0.1:5173 and the API health endpoin
 - Email or SMS delivery. SMTP, Twilio, and MSG91 are not treated as configured unless those variables are filled in `server/.env`.
 - A second automated run of the API against a throwaway user.
 
-Earlier Cursor sessions in this project did exercise add, pay, delete, filters, and the custom analytics range. Those results are not repeated here as a fresh pass.
-
 ## Deploy online
 
 People open one website. The API address is a setting inside that website, not a second page to share.
